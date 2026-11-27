@@ -18,7 +18,14 @@
     <img src="mott.png" alt="Mott, a small sleepy moth">
     <h1>Get your nights back.</h1>
     <p class="tag">Mott locks your feeds at bedtime, and roasts you when you try to sneak back in.</p>
-    <span class="btn soon">Coming soon to the App Store</span>
+    <form class="waitlist" id="waitlist" novalidate>
+      <label for="email">Mott is almost on the App Store. Get one email the day he's out.</label>
+      <div class="row">
+        <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" required maxlength="254">
+        <button class="btn" type="submit">Tell me</button>
+      </div>
+      <p class="note" id="waitlist-note" role="status" aria-live="polite">One email at launch. No spam. <a href="privacy/#waitlist">Privacy</a></p>
+    </form>
   </section>
   <section class="cards">
     <div class="card"><strong>Only at night</strong><p>Pick the apps that keep you up. They lock at your bedtime and open again when you wake. Daytime stays yours.</p></div>
@@ -28,5 +35,32 @@
   </section>
   <footer><a href="support/">Support</a><a href="privacy/">Privacy</a></footer>
 </main>
+<script>
+(function () {
+  var form = document.getElementById('waitlist'), input = document.getElementById('email'),
+      note = document.getElementById('waitlist-note'), button = form.querySelector('button');
+  var source = (new URLSearchParams(location.search).get('s') || (/tiktok/i.test(document.referrer) ? 'tiktok' : 'site')).slice(0, 64);
+  function say(text, ok) { note.textContent = text; note.className = 'note' + (ok ? ' ok' : ' err'); }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var email = input.value.trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { say('That email looks off. Try again?'); input.focus(); return; }
+    button.disabled = true; button.textContent = 'Saving…';
+    fetch('https://prvvkvyhxovorbmeuvhc.supabase.co/rest/v1/mott_waitlist', {
+      method: 'POST',
+      headers: { apikey: 'sb_publishable_zEVpLGtBxGU55a-nWTFyOw_oq0Ff0JZ', 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+      body: JSON.stringify({ email: email, source: source })
+    }).then(function (r) {
+      if (r.ok || r.status === 409) {
+        form.querySelector('.row').hidden = true; form.querySelector('label').hidden = true;
+        say("You're on the list. Mott will email you once, the day he's out. Now go to sleep.", true);
+      } else { throw new Error(r.status); }
+    }).catch(function () {
+      button.disabled = false; button.textContent = 'Tell me';
+      say("That didn't go through. Try again in a minute.");
+    });
+  });
+})();
+</script>
 </body>
 </html>

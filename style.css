@@ -18,3 +18,18 @@ a { color:var(--honey); }
 footer { margin-top:56px; font-size:14px; text-align:center; color:var(--lav); }
 footer a { color:var(--lav); margin:0 10px; }
 .bubble { display:inline-block; background:var(--cream); color:var(--ink); border-radius:18px; padding:10px 16px; font-weight:600; margin-bottom:14px; }
+
+.waitlist { max-width:440px; margin:0 auto; }
+.waitlist label { display:block; color:var(--cream); font-weight:600; margin-bottom:12px; }
+.waitlist .row { display:flex; gap:8px; }
+.waitlist input { flex:1; min-width:0; font:inherit; padding:14px 18px; border-radius:999px; border:1px solid rgba(255,255,255,.22); background:rgba(255,255,255,.08); color:var(--cream); }
+.waitlist input::placeholder { color:rgba(255,245,232,.45); }
+.waitlist input:focus { outline:2px solid var(--honey); outline-offset:2px; }
+.waitlist button { border:0; font:inherit; font-weight:700; cursor:pointer; transition:transform 160ms ease-out; }
+.waitlist button:active { transform:scale(.97); }
+.waitlist button:disabled { opacity:.6; }
+.waitlist .note { font-size:14px; margin:10px 0 0; }
+.waitlist .note.ok { color:var(--cream); font-size:17px; font-weight:600; }
+.waitlist .note.err { color:var(--honey); }
+@media (max-width:420px) { .waitlist .row { flex-direction:column; } }
+[hidden] { display:none !important; }
